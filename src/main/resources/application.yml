@@ -2,6 +2,44 @@ server:
   port: 8747
 
 spring:
+  ai:
+    mcp:
+      client:
+        enabled: true
+        name: embabel
+        version: 1.0.0
+        request-timeout: 30s
+        type: SYNC
+
+        stdio:
+          connections:
+            fetch-mcp:
+              command: docker
+              args:
+                - run
+                - -i
+                - --rm
+                - mcp/fetch
+            puppeteer-mcp:
+              command: docker
+              args:
+                - run
+                - -i
+                - --rm
+                - -e
+                - DOCKER_CONTAINER
+                - mcp/puppeteer
+              env:
+                DOCKER_CONTAINER: true
+            wikipedia-mcp:
+              command: docker
+              args:
+                - run
+                - -i
+                - --rm
+                - mcp/wikipedia-mcp
+
+
   devtools:
     livereload:
       enabled: true
@@ -40,13 +78,16 @@ embabel:
     max-concurrency: 12
 
     # Anthropic models will give better results but are more expensive
+    default-llm:
+      model: qwen3
+
     thinker-llm:
-      model: gpt-4.1
+      model: qwen3
 
     researcher-llm:
-      model: gpt-4.1-mini
+      model: qwen3
     writer-llm:
-      model: gpt-4.1
+      model: qwen3
 
     planner:
       name: Hermes
@@ -67,5 +108,9 @@ logging:
   level:
     com.embabel.agent.core.ActionRunner: DEBUG
     com.embabel.agent.config.models.DockerLocalModels: DEBUG
-    com.embabel.agent.web.sse.SSEController: INFO
+    com.embabel.agent.web.sse.SSEController: DEBUG
     com.embabel.agent.tools.mcp: DEBUG
+    com.embabel.agent: DEBUG
+    com.embabel.common: DEBUG
+    com.embabel.agent.spi.support.com.embabel.agent.spi.support.springai.ChatClientLlmOperations: DEBUG
+    org.springframework: DEBUG

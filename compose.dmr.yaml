@@ -1,3 +1,4 @@
+# compose.dmr.yaml
 services:
 
   llama3.2:
@@ -10,8 +11,7 @@ services:
     provider:
       type: model
       options:
-        model: jimclark106/qwen3:4b-F16
-
+        model: ai/qwen3:0.6B-F16
 
   all-minilm:
     provider:
